@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/img/logo/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/img/logo/favicon-32.png">
+<title>Test finale del corso · Riccardo Ingegneri</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1d3d8a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Instrument+Serif&amp;display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d3d8a;--text:#18202f;--paper:#f8f9fb;--rule:#c9d5e7;--panel:#eceff5;--lamp:#f3d74a;--ok:#1f7a4d;--no:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-thickness:2px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+h1,h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;color:var(--ink);margin:0;text-wrap:pretty}
+h1{font-size:40px;line-height:1.08}
+h2{font-size:28px;line-height:1.15;margin:28px 0 10px}
+p{margin:0}p+p{margin-top:10px}
+.wrap{max-width:780px;margin:0 auto;padding:0 18px}
+header{background-image:repeating-linear-gradient(to bottom,transparent 0 35px,var(--rule) 35px 36px);background-position:0 18px;padding:30px 0 22px;border-bottom:3px solid var(--ink)}
+.sotto{margin-top:8px;color:#3a4356}
+main{padding:20px 0 60px}
+.scheda{background:#fff;border:2px solid var(--ink);border-radius:8px;box-shadow:4px 4px 0 var(--ink);padding:20px;margin-top:16px}
+label{display:block;font-weight:700;margin:12px 0 6px}
+input[type=text],input[type=email],textarea{font:inherit;width:100%;padding:10px 12px;border:2px solid var(--ink);border-radius:8px;background:#fff}
+textarea{min-height:90px}
+.riga{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.riga{grid-template-columns:1fr}h1{font-size:32px}}
+button{font:inherit;font-weight:700;min-height:48px;padding:0 20px;background:var(--lamp);color:var(--text);border:2px solid var(--ink);border-radius:8px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;margin-top:16px}
+button.secondario{background:#fff}
+button:disabled{opacity:.55;cursor:default}
+.nota{font-size:15px;color:#4a5263;margin-top:10px}
+.info{font-size:15px;background:var(--panel);border-radius:8px;padding:14px 16px;margin-top:14px}
+.info strong{display:block;margin-bottom:4px}
+.errore{color:var(--no);font-weight:700;margin-top:12px}
+.barra{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;padding:8px 0;font-size:16px}
+.barra .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.domanda{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:16px 16px 10px;margin-top:14px}
+.domanda legend{font-weight:700;padding:0}
+.domanda fieldset{border:0;margin:0;padding:0}
+.num{color:var(--ink);font-weight:700;margin-right:6px}
+.opz{display:flex;gap:10px;align-items:flex-start;padding:10px 8px;border-radius:6px;margin:6px 0 0;cursor:pointer;border:1px solid transparent;font-weight:400}
+.opz:hover{background:var(--panel)}
+.opz input{margin-top:5px;width:20px;height:20px;flex:none;accent-color:var(--ink)}
+.opz:has(input:checked){background:#e3e9f7;border-color:var(--ink)}
+.esito-num{font-family:'Instrument Serif',Georgia,serif;font-size:56px;color:var(--ink);line-height:1}
+.ok{color:var(--ok);font-weight:700}.no{color:var(--no);font-weight:700}
+ul.argomenti{margin:8px 0 0;padding-left:22px}
+.corr{border-left:5px solid var(--rule);padding:10px 14px;margin-top:12px;background:#fff;border-radius:0 8px 8px 0}
+.corr.giusta{border-left-color:var(--ok)}.corr.sbagliata{border-left-color:var(--no)}
+.corr .arg{font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:#5b6678}
+.corr p{margin-top:6px}
+.scala{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.scala label{margin:0;font-weight:400;display:flex;align-items:center;justify-content:center;min-width:46px;min-height:44px;border:2px solid var(--ink);border-radius:8px;background:#fff;cursor:pointer}
+.scala input{position:absolute;opacity:0;width:1px;height:1px}
+.scala label:has(input:checked){background:var(--ink);color:#fff}
+.scala label:has(input:focus-visible){outline:3px solid var(--lamp)}
+.caselle label{font-weight:400;display:flex;gap:10px;align-items:flex-start}
+.caselle input{margin-top:5px;width:20px;height:20px;flex:none;accent-color:var(--ink)}
+.prova{background:#fff3c4;border:2px dashed #b08900;padding:8px 12px;border-radius:8px;font-size:15px;margin-top:12px}
+#ricevuta{display:none}
+@media print{
+  body{background:#fff}
+  body>*:not(#ricevuta){display:none!important}
+  #ricevuta{display:block!important;padding:40px;font-size:15pt}
+  #ricevuta h1{font-size:26pt}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>Test finale del corso</h1>
+    <p class="sotto">«L'intelligenza artificiale per la professione di ingegnere» · CESF – Ordine degli Ingegneri della Provincia di Messina · 1 e 3 dicembre 2026</p>
+  </div>
+</header>
+
+<div class="barra" id="barra" hidden><div class="wrap"><span id="barra-sx"></span><span id="barra-dx"></span></div></div>
+
+<main class="wrap">
+  <div id="avviso-prova" class="prova" hidden>Modalità di prova: domande di esempio, nessun dato viene salvato.</div>
+
+  <!-- 1. Accesso e dati -->
+  <section id="v-accesso">
+    <div class="scheda">
+      <form id="f-accesso" novalidate>
+        <label for="codice">Codice del test</label>
+        <input type="text" id="codice" autocomplete="off" autocapitalize="characters" required>
+        <div class="riga">
+          <div><label for="nome">Nome</label><input type="text" id="nome" autocomplete="given-name" required></div>
+          <div><label for="cognome">Cognome</label><input type="text" id="cognome" autocomplete="family-name" required></div>
+        </div>
+        <label for="email">Email</label>
+        <input type="email" id="email" autocomplete="email" required>
+        <div class="info">
+          <strong>Come usiamo i tuoi dati per il test</strong>
+          Nome, cognome ed email servono solo a svolgere il test e a comunicare l'esito al CESF – Ordine degli Ingegneri della Provincia di Messina, che riconosce i crediti formativi. Titolare del trattamento è l'Ordine degli Ingegneri della Provincia di Messina; Riccardo Ingegneri, docente del corso, tratta questi dati per suo conto. I dati sono registrati su Google (Google LLC, USA, aderente al Data Privacy Framework UE-USA), consegnati all'Ordine al termine del corso e cancellati entro 30 giorni dal caricamento dei crediti. Per i tuoi diritti puoi scrivere all'Ordine (segreteria@ordingme.it) o a ingegneririccardo@gmail.com. <a href="/privacy/">Informativa completa</a>
+        </div>
+        <button type="submit" id="b-inizia">Inizia il test</button>
+        <p class="nota">20 domande, una sola risposta esatta per ciascuna. Tempo indicativo: 15 minuti. Il test si supera con almeno 12 risposte esatte su 20.</p>
+        <p class="errore" id="e-accesso" role="alert"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- 2. Domande -->
+  <section id="v-test" hidden>
+    <form id="f-test">
+      <div id="domande"></div>
+      <button type="submit" id="b-consegna">Consegna il test</button>
+      <p class="nota" id="n-mancanti"></p>
+      <p class="errore" id="e-test" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- 3. Esito dopo il primo tentativo -->
+  <section id="v-esito" hidden>
+    <div class="scheda">
+      <p class="esito-num" id="es-num"></p>
+      <p id="es-frase" style="margin-top:8px"></p>
+      <div id="es-sbagliate"></div>
+      <p class="nota">Le risposte corrette si vedono alla fine, dopo l'ultimo tentativo.</p>
+    </div>
+    <div class="scheda">
+      <h2 style="margin-top:0">Secondo tentativo</h2>
+      <p>Dopo la revisione in aula il docente vi comunica il codice per il secondo tentativo. Le domande saranno le stesse, in ordine diverso. Vale il punteggio migliore.</p>
+      <form id="f-secondo" novalidate>
+        <label for="codice2">Codice del secondo tentativo</label>
+        <input type="text" id="codice2" autocomplete="off" autocapitalize="characters">
+        <button type="submit">Inizia il secondo tentativo</button>
+        <p class="errore" id="e-secondo" role="alert"></p>
+      </form>
+      <button class="secondario" id="b-concludi" type="button">Concludi e vedi la correzione</button>
+      <p class="nota">Concludendo rinunci al secondo tentativo.</p>
+    </div>
+  </section>
+
+  <!-- 4. Esito finale, correzione, contatti, gradimento -->
+  <section id="v-finale" hidden>
+    <div class="scheda">
+      <p class="esito-num" id="fi-num"></p>
+      <p id="fi-frase" style="margin-top:8px"></p>
+      <button type="button" id="b-ricevuta" hidden>Scarica la ricevuta dell'esito (PDF)</button>
+      <p class="nota" id="n-ricevuta" hidden>Nella finestra di stampa scegli «Salva come PDF». La ricevuta non è l'attestato: i crediti li riconosce l'Ordine.</p>
+    </div>
+
+    <h2>La correzione</h2>
+    <div id="correzione"></div>
+
+    <h2>Vuoi restare in contatto?</h2>
+    <div class="scheda">
+      <p><strong>Facoltativo:</strong> il test e i crediti non dipendono da questa scelta.</p>
+      <form id="f-contatti" class="caselle">
+        <label><input type="checkbox" id="c-news"> Voglio ricevere la newsletter di Riccardo Ingegneri sull'intelligenza artificiale nella professione (circa una al mese).</label>
+        <label style="margin-top:10px"><input type="checkbox" id="c-coll"> Accetto di essere contattato da Riccardo Ingegneri via email per proposte di collaborazione professionale.</label>
+        <button type="submit">Conferma la scelta</button>
+        <p class="nota" id="n-contatti"></p>
+      </form>
+      <p class="nota">Titolare per questi contatti è Riccardo Ingegneri (P.IVA 03837300833, Via Bruca 8, Massa San Giovanni, Messina; ingegneririccardo@gmail.com). Usa la tua email solo per ciò che hai scelto e non la cede a nessuno. Puoi disiscriverti in ogni momento con il link in fondo a ogni email o scrivendogli. Hai diritto di accesso, rettifica, cancellazione, opposizione e di reclamo al Garante privacy. <a href="/privacy/">Informativa completa</a></p>
+    </div>
+
+    <h2>Com'è andato il corso?</h2>
+    <div class="scheda">
+      <p><strong>Questionario anonimo.</strong> Le risposte si salvano separate dal test, senza nome, email né orario: non si possono ricollegare a te.</p>
+      <form id="f-gradimento">
+        <div id="scale"></div>
+        <label for="commento">Un suggerimento o un commento (facoltativo)</label>
+        <textarea id="commento" maxlength="800"></textarea>
+        <button type="submit">Invia il questionario</button>
+        <p class="nota" id="n-gradimento"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<div id="ricevuta">
+  <h1>Esito della verifica di apprendimento</h1>
+  <p id="r-testo" style="margin-top:24px"></p>
+  <p style="margin-top:18px">L'esito è stato comunicato all'Ordine. Questo documento non è l'attestato di partecipazione e non attribuisce crediti formativi: i CFP sono riconosciuti esclusivamente dall'Ordine, se ricorrono tutti i requisiti, e compaiono sulla piattaforma formazionecni.it.</p>
+  <p style="margin-top:40px">Riccardo Ingegneri, docente del corso</p>
+</div>
+
+<script>
+// Indirizzo dell'app web di Google Apps Script (da incollare dopo la pubblicazione: vedi LEGGIMI)
+const SERVIZIO = 'INCOLLA-QUI-URL-APP-WEB';
+const PROVA = new URLSearchParams(location.search).get('prova') === '1';
+const $ = (id) => document.getElementById(id);
+let token = null, domande = [], tentativo = 1, tentativiMax = 2, emailPartecipante = '', fine = null, timer = null;
+
+// ---------- finto servizio per la modalità di prova (domande di esempio, nessun salvataggio) ----------
+const Finto = (() => {
+  const banca = [
+    { id: 'p1', t: 'Esempio: quale aggiunta al prompt rende verificabile una sintesi?', o: ['Indicare per ogni punto la fonte nel documento', 'Chiedere di essere preciso', 'Chiedere un tono tecnico', 'Chiedere un elenco puntato'] },
+    { id: 'p2', t: 'Esempio: un documento con segnaposto e tabella conservata è…', o: ['Pseudonimizzato', 'Anonimo', 'Cifrato', 'Fuori dal GDPR'] },
+    { id: 'p3', t: 'Esempio: per l\'AI Act un professionista che usa un assistente è…', o: ['Deployer', 'Fornitore', 'Importatore', 'Escluso'] },
+  ];
+  let mappe = {}, ultime = {}, punteggi = [], t = 1, chiuso = false;
+  const mescola = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
+  const prepara = () => { mappe = {}; return mescola(banca).map((d) => { mappe[d.id] = {}; const o = mescola(d.o.map((testo, i) => ({ i, testo }))); return { id: d.id, testo: d.t, opzioni: o.map((x, k) => { const id = d.id + 'o' + k; mappe[d.id][id] = x.i; return { id, testo: x.testo }; }) }; }); };
+  const finale = () => { const m = Math.max(...punteggi); return { migliore: m, superatoFinale: m >= 2, correzione: banca.map((d) => ({ arg: 'Esempio', testo: d.t, giusta: d.o[0], tua: ultime[d.id] == null ? null : d.o[ultime[d.id]], esatta: ultime[d.id] === 0, spiegazione: 'Spiegazione di esempio.', riferimento: 'Riferimento di esempio' })), ricevuta: { nome: 'Nome di prova', esatte: m, totale: 3, corso: 'corso di prova', ente: 'ente di prova', date: '—', data: 'oggi' } }; };
+  return async (d) => {
+    await new Promise((r) => setTimeout(r, 250));
+    if (d.azione === 'inizia') { if (d.codice.toUpperCase() !== 'PROVA') return { ok: false, errore: 'codice' }; t = 1; punteggi = []; chiuso = false; return { ok: true, token: 'prova', tentativo: 1, tentativiMax: 2, soglia: 2, totale: 3, domande: prepara() }; }
+    if (d.azione === 'consegna') { let e = 0; const sb = []; banca.forEach((q) => { const i = d.risposte[q.id] != null ? mappe[q.id][d.risposte[q.id]] : undefined; ultime[q.id] = i === undefined ? null : i; if (i === 0) e++; else sb.push('Esempio ' + q.id); }); punteggi.push(e); const ultimo = t >= 2; if (ultimo) chiuso = true; const o = { ok: true, esatte: e, totale: 3, soglia: 2, superato: e >= 2, tentativo: t, ultimo }; return ultimo ? Object.assign(o, finale()) : Object.assign(o, { sbagliate: sb }); }
+    if (d.azione === 'secondo') { if (d.codice.toUpperCase() !== 'RIPASSO') return { ok: false, errore: 'codice' }; t = 2; return { ok: true, tentativo: 2, domande: prepara() }; }
+    if (d.azione === 'concludi') { chiuso = true; return Object.assign({ ok: true }, finale()); }
+    return { ok: true, salvato: d.azione === 'contatti' ? (d.newsletter || d.collaborazioni) : true };
+  };
+})();
+
+async function chiama(dati) {
+  if (PROVA) return Finto(dati);
+  const r = await fetch(SERVIZIO, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(dati) });
+  return r.json();
+}
+
+function mostra(id) { ['v-accesso', 'v-test', 'v-esito', 'v-finale'].forEach((v) => { $(v).hidden = v !== id; }); window.scrollTo(0, 0); }
+function testo(el, t) { el.textContent = t; return el; }
+function crea(tag, attr, figli) { const e = document.createElement(tag); Object.entries(attr || {}).forEach(([k, v]) => { if (k === 'text') e.textContent = v; else e.setAttribute(k, v); }); (figli || []).forEach((f) => e.appendChild(f)); return e; }
+
+if (PROVA) $('avviso-prova').hidden = false;
+
+// ---------- accesso ----------
+$('f-accesso').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const dati = { azione: 'inizia', codice: $('codice').value.trim(), nome: $('nome').value.trim(), cognome: $('cognome').value.trim(), email: $('email').value.trim() };
+  const err = $('e-accesso');
+  if (!dati.codice || !dati.nome || !dati.cognome || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(dati.email)) { testo(err, 'Compila codice, nome, cognome e un indirizzo email valido.'); return; }
+  $('b-inizia').disabled = true; testo(err, '');
+  try {
+    const r = await chiama(dati);
+    if (!r.ok) { testo(err, r.errore === 'codice' ? 'Codice non valido. Controlla di averlo scritto come è stato comunicato in aula.' : 'Controlla i dati inseriti.'); return; }
+    token = r.token; tentativiMax = r.tentativiMax; emailPartecipante = dati.email;
+    avviaTentativo(r.tentativo, r.domande);
+  } catch (e) { testo(err, 'Non riesco a contattare il servizio. Controlla la connessione e riprova.'); }
+  finally { $('b-inizia').disabled = false; }
+});
+
+function avviaTentativo(n, lista) {
+  tentativo = n; domande = lista;
+  const box = $('domande'); box.innerHTML = '';
+  lista.forEach((d, i) => {
+    const fs = crea('fieldset');
+    fs.appendChild(crea('legend', {}, [crea('span', { class: 'num', text: (i + 1) + '.' }), document.createTextNode(d.testo)]));
+    d.opzioni.forEach((o) => {
+      const inp = crea('input', { type: 'radio', name: d.id, value: o.id });
+      fs.appendChild(crea('label', { class: 'opz' }, [inp, crea('span', { text: o.testo })]));
+    });
+    box.appendChild(crea('div', { class: 'domanda' }, [fs]));
+  });
+  $('barra').hidden = false;
+  testo($('barra-sx'), `Tentativo ${n} di ${tentativiMax} · ${lista.length} domande`);
+  fine = Date.now() + 15 * 60 * 1000; clearInterval(timer); aggiornaTempo(); timer = setInterval(aggiornaTempo, 1000);
+  testo($('e-test'), ''); $('b-consegna').disabled = false;
+  mostra('v-test');
+}
+
+function aggiornaTempo() {
+  const s = Math.round((fine - Date.now()) / 1000);
+  testo($('barra-dx'), s > 0 ? `Tempo indicativo: ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : 'Tempo indicativo scaduto: puoi comunque consegnare');
+  const risp = domande.filter((d) => document.querySelector(`input[name="${d.id}"]:checked`)).length;
+  testo($('n-mancanti'), risp < domande.length ? `Hai risposto a ${risp} domande su ${domande.length}.` : 'Hai risposto a tutte le domande.');
+}
+
+// ---------- consegna ----------
+$('f-test').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const risposte = {}; domande.forEach((d) => { const c = document.querySelector(`input[name="${d.id}"]:checked`); if (c) risposte[d.id] = c.value; });
+  const mancano = domande.length - Object.keys(risposte).length;
+  if (mancano && !confermaMancanti(mancano)) return;
+  $('b-consegna').disabled = true;
+  try {
+    const r = await chiama({ azione: 'consegna', token, risposte });
+    if (!r.ok) { testo($('e-test'), 'Consegna non riuscita: ' + (r.errore || 'riprova') + '.'); $('b-consegna').disabled = false; return; }
+    clearInterval(timer); $('barra').hidden = true;
+    if (r.ultimo) mostraFinale(r); else mostraEsito(r);
+  } catch (e) { testo($('e-test'), 'Non riesco a contattare il servizio: le risposte restano qui, riprova tra un momento.'); $('b-consegna').disabled = false; }
+});
+
+let avvisoMancanti = false;
+function confermaMancanti(n) {
+  if (avvisoMancanti) return true;
+  avvisoMancanti = true;
+  testo($('e-test'), `Mancano ${n} risposte. Se vuoi consegnare comunque, premi di nuovo «Consegna il test».`);
+  return false;
+}
+
+function mostraEsito(r) {
+  avvisoMancanti = false;
+  testo($('es-num'), `${r.esatte}/${r.totale}`);
+  const f = $('es-frase'); f.innerHTML = '';
+  f.appendChild(crea('span', { class: r.superato ? 'ok' : 'no', text: r.superato ? 'Test superato. ' : 'Test non ancora superato. ' }));
+  f.appendChild(document.createTextNode(`La soglia è ${r.soglia} risposte esatte su ${r.totale}.`));
+  const box = $('es-sbagliate'); box.innerHTML = '';
+  if (r.sbagliate.length) {
+    box.appendChild(crea('p', { style: 'margin-top:12px', text: 'Argomenti delle domande sbagliate, da ripassare:' }));
+    const ul = crea('ul', { class: 'argomenti' }); r.sbagliate.forEach((a) => ul.appendChild(crea('li', { text: a }))); box.appendChild(ul);
+  }
+  mostra('v-esito');
+}
+
+$('f-secondo').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const err = $('e-secondo'); testo(err, '');
+  try {
+    const r = await chiama({ azione: 'secondo', token, codice: $('codice2').value.trim() });
+    if (!r.ok) { testo(err, r.errore === 'codice' ? 'Codice non valido: aspetta che il docente lo comunichi.' : 'Secondo tentativo non disponibile.'); return; }
+    avviaTentativo(r.tentativo, r.domande);
+  } catch (e) { testo(err, 'Non riesco a contattare il servizio. Riprova.'); }
+});
+
+$('b-concludi').addEventListener('click', async () => {
+  try { const r = await chiama({ azione: 'concludi', token }); if (r.ok) mostraFinale(r); } catch (e) {}
+});
+
+function mostraFinale(r) {
+  testo($('fi-num'), `${r.migliore}/${domande.length}`);
+  const f = $('fi-frase'); f.innerHTML = '';
+  f.appendChild(crea('span', { class: r.superatoFinale ? 'ok' : 'no', text: r.superatoFinale ? 'Verifica superata. ' : 'Verifica non superata. ' }));
+  f.appendChild(document.createTextNode('Vale il punteggio migliore. L\'esito viene comunicato all\'Ordine, che riconosce i crediti formativi.'));
+  const box = $('correzione'); box.innerHTML = '';
+  r.correzione.forEach((c, i) => {
+    const d = crea('div', { class: 'corr ' + (c.esatta ? 'giusta' : 'sbagliata') });
+    d.appendChild(crea('div', { class: 'arg', text: `${i + 1}. ${c.arg}` }));
+    d.appendChild(crea('p', { text: c.testo }));
+    d.appendChild(crea('p', {}, [crea('strong', { text: 'Risposta corretta: ' }), document.createTextNode(c.giusta)]));
+    if (!c.esatta) d.appendChild(crea('p', {}, [crea('strong', { text: 'La tua risposta: ' }), document.createTextNode(c.tua || 'nessuna')]));
+    d.appendChild(crea('p', { text: c.spiegazione }));
+    d.appendChild(crea('p', { class: 'nota', text: 'Riferimento: ' + c.riferimento }));
+    box.appendChild(d);
+  });
+  if (r.ricevuta) {
+    $('b-ricevuta').hidden = false; $('n-ricevuta').hidden = false;
+    testo($('r-testo'), `${r.ricevuta.nome} ha superato il test finale del corso «${r.ricevuta.corso}» (${r.ricevuta.ente}, ${r.ricevuta.date}) con ${r.ricevuta.esatte}/${r.ricevuta.totale} risposte esatte, il ${r.ricevuta.data}.`);
+  }
+  costruisciScale();
+  mostra('v-finale');
+}
+$('b-ricevuta').addEventListener('click', () => window.print());
+
+// ---------- contatti facoltativi ----------
+$('f-contatti').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const n = $('n-contatti');
+  const nl = $('c-news').checked, co = $('c-coll').checked;
+  if (!nl && !co) { testo(n, 'Nessuna casella scelta: non salviamo nulla.'); return; }
+  try { const r = await chiama({ azione: 'contatti', email: emailPartecipante, newsletter: nl, collaborazioni: co }); testo(n, r.ok ? 'Scelta registrata. Grazie!' : 'Non riuscito, riprova.'); }
+  catch (e) { testo(n, 'Non riesco a contattare il servizio. Riprova.'); }
+});
+
+// ---------- gradimento anonimo ----------
+const DOMANDE_GRADIMENTO = [
+  ['utilita', 'Quanto è utile il corso per il tuo lavoro?'],
+  ['chiarezza', 'Quanto sono state chiare le spiegazioni?'],
+  ['esempi', 'Quanto sono stati utili esempi ed esercizi?'],
+  ['ritmo', 'Ritmo e durata erano adeguati?'],
+  ['consiglio', 'Consiglieresti il corso a un collega?'],
+];
+function costruisciScale() {
+  const box = $('scale'); if (box.childElementCount) return;
+  DOMANDE_GRADIMENTO.forEach(([k, t]) => {
+    const g = crea('div', { role: 'radiogroup', 'aria-label': t });
+    g.appendChild(crea('label', { text: t }));
+    const sc = crea('div', { class: 'scala' });
+    for (let v = 1; v <= 5; v++) sc.appendChild(crea('label', {}, [crea('input', { type: 'radio', name: 'g-' + k, value: String(v) }), document.createTextNode(String(v))]));
+    g.appendChild(sc);
+    g.appendChild(crea('p', { class: 'nota', text: '1 = per niente · 5 = moltissimo' }));
+    box.appendChild(g);
+  });
+}
+$('f-gradimento').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const n = $('n-gradimento');
+  const risposte = { commento: $('commento').value.trim() };
+  DOMANDE_GRADIMENTO.forEach(([k]) => { const c = document.querySelector(`input[name="g-${k}"]:checked`); risposte[k] = c ? Number(c.value) : null; });
+  if (DOMANDE_GRADIMENTO.every(([k]) => risposte[k] == null) && !risposte.commento) { testo(n, 'Rispondi ad almeno una domanda.'); return; }
+  try { const r = await chiama({ azione: 'gradimento', risposte }); if (r.ok) { testo(n, 'Grazie per il tuo parere!'); ev.target.querySelector('button').disabled = true; } }
+  catch (e) { testo(n, 'Non riesco a contattare il servizio. Riprova.'); }
+});
+</script>
+</body>
+</html>
