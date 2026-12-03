@@ -64,6 +64,18 @@ ul.argomenti{margin:8px 0 0;padding-left:22px}
 .caselle input{margin-top:5px;width:20px;height:20px;flex:none;accent-color:var(--ink)}
 .prova{background:#fff3c4;border:2px dashed #b08900;padding:8px 12px;border-radius:8px;font-size:15px;margin-top:12px}
 button.avanti{margin-top:20px}
+.uscita{margin-top:22px}
+.vai-home{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);font-weight:700;text-decoration:none}
+.vai-home:hover{background:var(--lamp)}
+.timer{margin-top:14px}
+.timer-barra{height:12px;border:2px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden}
+.timer-barra span{display:block;height:100%;width:100%;background:var(--lamp);transform-origin:left center}
+.timer.va .timer-barra span{animation:svuota 5s linear forwards}
+.timer.fermo .timer-barra span{background:var(--rule);animation:none;transform:scaleX(1)}
+@keyframes svuota{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.timer p{margin-top:6px;font-size:15px;color:#3a4356}
+.timer.fermo p{color:var(--ok);font-weight:700}
+#v-attestato .scheda.attiva{outline:3px solid var(--lamp);outline-offset:3px}
 .passi{list-style:none;display:flex;gap:6px;padding:0;margin:4px 0 0;font-size:14px;flex-wrap:wrap}
 .passi li{padding:4px 10px;border:2px solid var(--rule);border-radius:999px;color:#5b6678}
 .passi li.ora{border-color:var(--ink);color:var(--ink);font-weight:700}
@@ -195,6 +207,13 @@ button.avanti{margin-top:20px}
       <p class="nota" id="n-attestato" role="status"></p>
       <p id="p-pdf" hidden style="margin-top:14px">Non hai ricevuto l'attestato? <a href="#" id="l-pdf">Scarica qui il PDF</a>.</p>
       <button type="button" class="secondario" id="b-torna-termini" hidden>Ho cambiato idea: accetto i termini</button>
+    </div>
+    <div class="uscita" id="uscita">
+      <a class="vai-home" href="/">Vai al sito di Riccardo Ingegneri</a>
+      <div class="timer" id="timer" hidden aria-live="polite">
+        <div class="timer-barra"><span id="timer-riemp"></span></div>
+        <p id="timer-testo"></p>
+      </div>
     </div>
   </section>
 </main>
@@ -410,8 +429,35 @@ function mostraAttestato() {
     $('b-torna-termini').hidden = false;
   }
   mostra('v-attestato');
+  timerFermo = false;
+  if ($('b-attestato').hidden) avviaTimer(); else fermaTimer(true); // con l'attestato da chiedere, il conto parte dopo l'invio
 }
-$('b-torna-termini').addEventListener('click', apriTermini);
+$('b-torna-termini').addEventListener('click', () => { fermaTimer(true); apriTermini(); });
+
+// ---------- ritorno al sito: dopo 5 secondi senza attività; si ferma passando nel riquadro dell'attestato ----------
+const RITORNO_MS = 5000;
+let timerId = null, tickId = null, timerFermo = false, timerScade = 0;
+function avviaTimer() {
+  if (timerFermo || $('v-attestato').hidden) return;
+  clearTimeout(timerId); clearInterval(tickId);
+  const t = $('timer'); t.hidden = false; t.classList.remove('va', 'fermo'); void t.offsetWidth; t.classList.add('va');
+  timerScade = Date.now() + RITORNO_MS;
+  const scrivi = () => { const sec = Math.max(0, Math.ceil((timerScade - Date.now()) / 1000)); testo($('timer-testo'), `Tra ${sec} ${sec === 1 ? 'secondo' : 'secondi'} torni al sito. Passa con il mouse o tocca il riquadro qui sopra per restare.`); };
+  scrivi(); tickId = setInterval(scrivi, 250);
+  timerId = setTimeout(() => { clearInterval(tickId); testo($('timer-testo'), 'Ti porto al sito…'); location.href = '/'; }, RITORNO_MS);
+}
+function fermaTimer(nascondi) {
+  clearTimeout(timerId); clearInterval(tickId); timerId = null;
+  const t = $('timer');
+  if (nascondi) { t.hidden = true; return; }
+  timerFermo = true; t.classList.remove('va'); t.classList.add('fermo');
+  testo($('timer-testo'), 'Ritorno automatico fermato: resta pure qui. Quando vuoi, usa il pulsante qui sopra.');
+}
+function attivita() { if (timerId && !timerFermo) avviaTimer(); }
+['mousemove', 'keydown', 'scroll', 'touchstart'].forEach((ev) => window.addEventListener(ev, attivita, { passive: true }));
+const riquadroAtt = $('v-attestato').querySelector('.scheda');
+['mouseenter', 'touchstart', 'focusin'].forEach((ev) => riquadroAtt.addEventListener(ev, () => { riquadroAtt.classList.add('attiva'); if (!$('timer').hidden && !timerFermo) fermaTimer(false); }, { passive: true }));
+riquadroAtt.addEventListener('mouseleave', () => riquadroAtt.classList.remove('attiva'));
 $('b-attestato').addEventListener('click', async () => {
   const b = $('b-attestato'), n = $('n-attestato');
   b.disabled = true; testo(n, 'Invio in corso…');
@@ -421,6 +467,7 @@ $('b-attestato').addEventListener('click', async () => {
     b.hidden = true; $('p-pdf').hidden = false;
     testo($('a-testo'), r.inviato ? 'Grazie per la partecipazione! Il tuo attestato di partecipazione è stato inviato via email, in PDF.' : 'Grazie per la partecipazione!');
     testo(n, r.inviato ? `Inviato a ${r.email}. Se non lo vedi tra qualche minuto, controlla anche lo spam.` : 'L\'invio per email non è riuscito: scarica il PDF qui sotto.');
+    if (r.inviato) avviaTimer();
   } catch (e) { testo(n, 'Non riesco a contattare il servizio, riprova tra un momento.'); b.disabled = false; }
 });
 $('l-pdf').addEventListener('click', async (ev) => {
