@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/img/logo/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/img/logo/favicon-32.png">
+<link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
+<title>Consulenza di gruppo con Riccardo Ingegneri</title>
+<meta name="description" content="Una videochiamata di 45 minuti per il tuo studio, la tua azienda o la tua associazione: guardiamo insieme il vostro lavoro. La prima consulenza di gruppo è gratuita.">
+<meta property="og:title" content="L'incontro di gruppo con Riccardo Ingegneri">
+<meta property="og:description" content="45 minuti in videochiamata con il tuo gruppo. Scegli tu giorno e ora: la prima consulenza di gruppo è gratuita.">
+<meta property="og:image" content="https://riccardoingegneri.it/img/riccardo.jpg">
+<meta property="og:url" content="https://riccardoingegneri.it/gruppo/">
+<link rel="canonical" href="https://riccardoingegneri.it/gruppo/">
+<meta name="theme-color" content="#1d3d8a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Instrument+Serif&amp;family=Caveat:wght@700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/sito.css?v=20261029">
+<style>
+:root{--ink:#1d3d8a;--text:#18202f;--paper:#f8f9fb;--rule:#c9d5e7;--panel:#eceff5;--lamp:#f3d74a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:19px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-thickness:2px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+h1,h2,h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;color:var(--ink);margin:0;text-wrap:pretty}
+p{margin:0;text-wrap:pretty}
+[hidden]{display:none!important}
+.wrap{max-width:720px;margin:0 auto;padding:0 22px}
+
+/* testata */
+.foglio{background-image:repeating-linear-gradient(to bottom,transparent 0 35px,var(--rule) 35px 36px);background-position:0 18px;padding:22px 0 36px;border-bottom:3px solid var(--ink)}
+.casa{display:inline-flex;align-items:center;gap:12px;min-height:48px;text-decoration:none;color:var(--text);font-weight:700}
+.casa img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:3px solid #fff;box-shadow:0 0 0 2px var(--ink)}
+h1{font-size:48px;line-height:1.04;margin-top:22px}
+.gratis{display:inline-block;background:var(--lamp);font-weight:700;padding:2px 10px;border-radius:3px;margin-top:16px;font-size:18px}
+.sub{margin-top:14px}
+.cosa-titolo{font-size:30px;line-height:1.1;margin-top:26px}
+.cosa{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.cosa li{position:relative;padding-left:30px}
+.cosa li::before{content:"";position:absolute;left:4px;top:.55em;width:13px;height:13px;border-radius:3px;background:var(--lamp);box-shadow:0 0 0 2px var(--ink)}
+
+/* i tre passaggi, sul blu accanto al modulo */
+.passi{list-style:none;margin:0;padding:6px 0 30px;color:#fff;display:flex;flex-direction:column;gap:18px}
+.passi li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px}
+.passi .n{font-family:'Instrument Serif',Georgia,serif;font-size:44px;line-height:1;color:var(--lamp)}
+
+/* modulo */
+.banda{background:var(--ink);padding:36px 0 22px}
+.banda h2{color:#fff;font-size:40px;margin-bottom:18px}
+.sheet{background-color:#fff;background-image:repeating-linear-gradient(to bottom,transparent 0 35px,var(--rule) 35px 36px);border-radius:6px;border-top:10px solid var(--lamp);padding:28px 22px 30px}
+.campo{margin-bottom:24px}
+.campo label,.campo legend{display:block;font-weight:700;font-size:20px;line-height:1.35;margin-bottom:6px;color:var(--ink);padding:0}
+.aiuto{display:block;font-weight:400;font-size:17px;color:#4a5263}
+fieldset{border:0;margin:0 0 24px;padding:0;min-width:0}
+.campo input[type=text],.campo input[type=email],.campo textarea{display:block;width:100%;min-height:56px;padding:10px 14px;font:inherit;font-size:19px;color:var(--text);background:#fff;border:2px solid #9fb0cc;border-radius:6px}
+.campo textarea{min-height:120px;resize:vertical;line-height:1.5}
+.campo input:focus,.campo textarea:focus{outline:3px solid var(--lamp);outline-offset:1px;border-color:var(--ink)}
+[aria-invalid="true"]{border-color:#b3261e!important}
+.errore{display:block;margin-top:6px;font-size:17px;color:#b3261e;font-weight:700}
+.spunta{display:flex;gap:14px;align-items:flex-start;padding:9px 0;font-size:18px;line-height:1.45;cursor:pointer}
+.spunta input{flex:none;width:28px;height:28px;margin:0;accent-color:var(--ink);cursor:pointer}
+.campo .spunta{display:flex;margin:0;font-weight:400;font-size:18px;line-height:1.45;color:var(--text);border-top:1px solid var(--panel);background:#fff;padding:10px 0}
+.campo .spunta:first-of-type{border-top:0}
+.invia{display:flex;align-items:center;justify-content:center;width:100%;min-height:66px;margin-top:6px;padding:0 20px;font:inherit;font-size:22px;font-weight:700;color:var(--text);background:var(--lamp);border:3px solid var(--ink);border-radius:8px;box-shadow:4px 5px 0 var(--ink);cursor:pointer}
+.invia:hover{background:#f7e27a}
+.invia:active{transform:translate(2px,3px);box-shadow:2px 2px 0 var(--ink)}
+.invia[disabled]{opacity:.7;cursor:wait}
+.problema{margin-top:16px;padding:12px 14px;background:#fdf0ee;border-left:4px solid #b3261e;font-size:18px}
+.problema a{font-weight:700}
+.grazie h3{font-size:40px;line-height:1.1;margin-bottom:12px}
+.grazie p{font-size:20px}
+.grazie p+p{margin-top:12px}
+.grazie a.bt{display:flex;align-items:center;justify-content:center;min-height:60px;margin-top:20px;font-weight:700;font-size:20px;border-radius:7px;text-decoration:none;background:var(--lamp);color:var(--text);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.giorni{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.giorni button{flex:none;min-width:78px;min-height:66px;padding:6px 10px;font:inherit;font-size:16px;line-height:1.2;color:var(--ink);background:#fff;border:2px solid #9fb0cc;border-radius:8px;cursor:pointer}
+.giorni button b{display:block;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:28px;line-height:1}
+.giorni button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.ore{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:6px}
+.ore label{display:flex;align-items:center;justify-content:center;min-height:50px;border:2px solid #9fb0cc;border-radius:8px;background:#fff;font-weight:700;cursor:pointer;margin:0}
+.ore input{position:absolute;opacity:0;width:1px;height:1px}
+.ore label:has(input:checked){background:var(--lamp);border-color:var(--ink)}
+.ore label:has(input:focus-visible){outline:3px solid var(--lamp);outline-offset:2px}
+.caricamento{font-size:17px;color:#4a5263}
+.campo select{display:block;width:100%;min-height:56px;padding:10px 14px;font:inherit;font-size:19px;color:var(--text);background:#fff;border:2px solid #9fb0cc;border-radius:6px}
+.fallback{padding:18px 4px 8px;font-size:18px}
+.fallback a{color:#fff;display:inline-flex;min-height:48px;align-items:center}
+
+footer{padding:30px 0 52px;font-size:17px;line-height:1.75;text-align:center}
+footer a{display:inline-flex;min-height:44px;align-items:center}
+@media (min-width:860px){
+  body{font-size:20px}
+  .foglio{padding:36px 0 52px}
+  h1{font-size:64px}
+  .banda{padding:56px 0 34px}
+  .banda h2{font-size:48px}
+  .sheet{padding:36px 36px 38px}
+}
+@media (min-width:900px){
+  .wrap{max-width:1180px;padding:0 48px}
+  .foglio{padding:56px 0 64px}
+  h1{font-size:76px}
+  .banda{padding:80px 0 40px}
+  .banda h2{font-size:64px}
+}
+</style>
+</head>
+<body>
+
+<nav class="barra-sito" aria-label="Menu principale">
+  <div class="barra-in">
+    <a class="marchio" href="/"><img src="/img/riccardo.jpg" alt="" width="900" height="1200"><span>Riccardo Ingegneri</span></a>
+    <ul>
+      <li><a href="/gruppo/">Incontro</a></li>
+      <li><a href="/servizi/">Servizi</a></li>
+      <li><a href="/portfolio/">Portfolio</a></li>
+      <li><a class="parla" href="/parliamone/">Parliamone</a></li>
+    </ul>
+    <p class="barra-social"><a href="https://www.instagram.com/riccardoingegneri.it/" target="_blank" rel="noopener" aria-label="Instagram (si apre in una nuova scheda)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg></a><a href="https://www.facebook.com/957837211037426" target="_blank" rel="noopener" aria-label="Facebook (si apre in una nuova scheda)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z" fill="currentColor"/></svg></a><a href="https://www.linkedin.com/in/riccardoingegneri" target="_blank" rel="noopener" aria-label="LinkedIn (si apre in una nuova scheda)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="9" width="3.6" height="11" fill="currentColor"/><circle cx="5.3" cy="5.4" r="2.1" fill="currentColor"/><path d="M10 9h3.4v1.6c.5-.9 1.7-1.9 3.6-1.9 3.6 0 4.2 2.3 4.2 5.4V20h-3.6v-5.2c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V20H10z" fill="currentColor"/></svg></a></p>
+  </div>
+  <span class="avanzamento" aria-hidden="true"></span>
+</nav>
+
+<header class="foglio">
+  <div class="wrap sez">
+    <div class="sez-testo">
+    <h1>L'incontro di gruppo</h1>
+    <span class="gratis">La prima è gratuita · 45 minuti · online</span>
+    <p class="sub">Una videochiamata con il tuo studio, la tua azienda o la tua associazione: guardiamo insieme come lavorate e vi dico con franchezza dove il digitale e l'intelligenza artificiale possono farvi risparmiare tempo.</p>
+    <h2 class="cosa-titolo">Nei 45 minuti</h2>
+    <ul class="cosa">
+      <li>Mi raccontate come lavorate e dove perdete più tempo.</li>
+      <li>Vi mostro, con esempi semplici, cosa possono fare oggi gli strumenti digitali per voi.</li>
+      <li>Rispondo alle domande di tutti; se ha senso lavorare insieme, vi mando i dettagli per mail.</li>
+    </ul>
+    </div>
+      <div class="sez-vis" aria-hidden="true">
+        <svg viewBox="0 0 480 360">
+          <rect x="20" y="20" width="440" height="250" rx="18" fill="#fff" stroke="#1d3d8a" stroke-width="6"/>
+          <rect x="40" y="44" width="128" height="200" rx="12" fill="#e9eef7"/><rect x="176" y="44" width="128" height="200" rx="12" fill="#e9eef7"/><rect x="312" y="44" width="128" height="200" rx="12" fill="#fdf3c4"/>
+          <circle cx="104" cy="118" r="26" fill="#8fa6d4" stroke="#1d3d8a" stroke-width="5"/><path d="M62 244 q42 -76 84 0 z" fill="#8fa6d4" stroke="#1d3d8a" stroke-width="5" stroke-linejoin="round"/>
+          <circle cx="240" cy="118" r="26" fill="#8fa6d4" stroke="#1d3d8a" stroke-width="5"/><path d="M198 244 q42 -76 84 0 z" fill="#8fa6d4" stroke="#1d3d8a" stroke-width="5" stroke-linejoin="round"/>
+          <circle cx="376" cy="118" r="26" fill="#f3d74a" stroke="#1d3d8a" stroke-width="5"/><path d="M334 244 q42 -76 84 0 z" fill="#f3d74a" stroke="#1d3d8a" stroke-width="5" stroke-linejoin="round"/>
+          <circle cx="240" cy="270" r="44" fill="#f3d74a" stroke="#1d3d8a" stroke-width="6"/>
+          <text x="240" y="285" text-anchor="middle" font-family="Instrument Serif" font-size="44" fill="#1d3d8a">45'</text>
+          <text x="150" y="330" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="34" fill="#5b6475">il tuo gruppo</text>
+          <text x="376" y="330" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="34" fill="#5b6475">Riccardo</text>
+        </svg>
+      </div>
+  </div>
+</header>
+
+<main>
+
+  <div class="banda" id="prenota-gruppo">
+    <div class="wrap sez sez-modulo">
+      <div class="sez-testo">
+      <h2>Prenota</h2>
+      <ol class="passi">
+      <li><span class="n">1</span><p>Scegli il giorno e l'ora che vanno bene al tuo gruppo.</p></li>
+      <li><span class="n">2</span><p>Lasciami i tuoi dati e due righe su di voi. Ci vuole un minuto.</p></li>
+      <li><span class="n">3</span><p>Ti arriva subito una mail con il link della videochiamata, da girare a chi partecipa.</p></li>
+    </ol>
+      </div>
+      <div class="sheet">
+        <!-- Il modulo chiede gli orari liberi e prenota tramite l'app web «Webinar AI» (Gruppo.gs): evento in calendario con Meet e mail a entrambi -->
+        <form id="modulo" novalidate>
+          <fieldset class="campo" id="f-orario">
+            <legend>Giorno e ora <span class="aiuto">45 minuti, in videochiamata. Orari in ora italiana.</span></legend>
+            <p class="caricamento" id="caricamento">Sto cercando gli orari liberi…</p>
+            <div class="giorni" id="giorni" role="group" aria-label="Giorni disponibili"></div>
+            <div class="ore" id="ore"></div>
+          </fieldset>
+          <div class="campo">
+            <label for="f-nome">Nome e cognome</label>
+            <input id="f-nome" type="text" autocomplete="name" required>
+          </div>
+          <div class="campo">
+            <label for="f-email">Email <span class="aiuto">Ti mando qui il link della videochiamata.</span></label>
+            <input id="f-email" type="email" autocomplete="email" inputmode="email" required>
+          </div>
+          <div class="campo">
+            <label for="f-telefono">Telefono <span class="aiuto">Facoltativo: se devo avvisarti all'ultimo momento.</span></label>
+            <input id="f-telefono" type="text" autocomplete="tel" inputmode="tel">
+          </div>
+          <div class="campo">
+            <label for="f-gruppo">Studio, azienda o associazione</label>
+            <input id="f-gruppo" type="text" autocomplete="organization" required>
+          </div>
+          <div class="campo">
+            <label for="f-persone">Quante persone parteciperanno?</label>
+            <select id="f-persone">
+              <option value="2-3">2-3</option>
+              <option value="4-6" selected>4-6</option>
+              <option value="7-10">7-10</option>
+              <option value="più di 10">più di 10</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="f-tema">Di cosa vi piacerebbe parlare? <span class="aiuto">Facoltativo</span></label>
+            <textarea id="f-tema" rows="4"></textarea>
+          </div>
+          <label class="spunta"><input id="f-privacy" type="checkbox" required><span>Acconsento al trattamento dei miei dati per organizzare la consulenza (<a href="/privacy/">informativa</a>).</span></label>
+          <button class="invia" type="submit">Prenota la consulenza di gruppo</button>
+          <p class="problema" id="problema" hidden></p>
+        </form>
+        <div class="grazie" id="grazie" hidden tabindex="-1" data-timbro="Prenotata">
+          <h3>Fatto, <span id="g-nome">a presto</span>!</h3>
+          <p>La consulenza di gruppo è fissata per <b id="g-quando"></b>.</p>
+          <p>Ti ho mandato una mail con il link della videochiamata, da girare a chi partecipa. Se non la trovi, guarda nella posta indesiderata.</p>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="fallback"><a href="/">← Torna alla pagina principale</a></p>
+    </div>
+  </div>
+</main>
+
+<footer class="piede">
+  <div class="piede-in">
+    <div class="piede-chi">
+      <p class="piede-nome">Riccardo Ingegneri</p>
+      <p>Consulente digitale</p>
+      <p><a href="mailto:ingegneririccardo@gmail.com">ingegneririccardo@gmail.com</a></p>
+    </div>
+    <nav class="piede-col" aria-label="Pagine del sito">
+      <p class="piede-tit">Pagine</p>
+      <ul><li><a href="/gruppo/">Incontro</a></li><li><a href="/servizi/">Servizi</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/parliamone/">Parliamone</a></li></ul>
+    </nav>
+    <div class="piede-col">
+      <p class="piede-tit">Seguimi</p>
+      <p class="social"><a href="https://www.instagram.com/riccardoingegneri.it/" target="_blank" rel="noopener" aria-label="Instagram (si apre in una nuova scheda)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg><span>Instagram</span></a><a href="https://www.facebook.com/957837211037426" target="_blank" rel="noopener" aria-label="Facebook (si apre in una nuova scheda)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z" fill="currentColor"/></svg><span>Facebook</span></a><a href="https://www.linkedin.com/in/riccardoingegneri" target="_blank" rel="noopener" aria-label="LinkedIn (si apre in una nuova scheda)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="9" width="3.6" height="11" fill="currentColor"/><circle cx="5.3" cy="5.4" r="2.1" fill="currentColor"/><path d="M10 9h3.4v1.6c.5-.9 1.7-1.9 3.6-1.9 3.6 0 4.2 2.3 4.2 5.4V20h-3.6v-5.2c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V20H10z" fill="currentColor"/></svg><span>LinkedIn</span></a></p>
+    </div>
+  </div>
+  <div class="piede-fondo">
+    <p>© 2026 Riccardo Ingegneri · P.IVA 03837300833 · Via Bruca 8, Massa San Giovanni (Messina)</p>
+    <p><a href="/privacy/">Informativa privacy</a></p>
+  </div>
+</footer>
+
+<script>
+// Orari liberi e prenotazione dall'app web «Webinar AI» (Gruppo.gs).
+(function () {
+  var APP = 'https://script.google.com/macros/s/AKfycbwnVB_8M2oiprBak9EdHAoBEfH8dj16F90r65n2Q-qLeLx4M97FOpmqn00lbPbT5ohUUQ/exec';
+  var GIORNI = ['dom', 'lun', 'mar', 'mer', 'gio', 'ven', 'sab'], MESI = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'];
+  var form = document.getElementById('modulo'), bottone = form.querySelector('.invia');
+  var perGiorno = {};
+  function roma(d, o) { return new Intl.DateTimeFormat('it-IT', Object.assign({ timeZone: 'Europe/Rome' }, o)).format(d); }
+  function chiave(d) { return roma(d, { year: 'numeric', month: '2-digit', day: '2-digit' }); }
+
+  function caricaOrari() {
+    fetch(APP + '?gruppo=orari').then(function (r) { return r.json(); }).then(function (r) {
+      var c = document.getElementById('caricamento');
+      if (!r.ok || !r.orari.length) { c.textContent = 'Al momento non ci sono orari liberi: scrivimi a ingegneririccardo@gmail.com e ne troviamo uno.'; return; }
+      c.hidden = true; perGiorno = {};
+      r.orari.forEach(function (iso) { var d = new Date(iso), k = chiave(d); (perGiorno[k] = perGiorno[k] || []).push(d); });
+      var box = document.getElementById('giorni'); box.innerHTML = '';
+      Object.keys(perGiorno).forEach(function (k, n) {
+        var d = perGiorno[k][0], b = document.createElement('button');
+        b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+        var dow = new Date(k.split('/').reverse().join('-') + 'T12:00:00Z').getUTCDay(); // k = gg/mm/aaaa in ora italiana
+        b.innerHTML = GIORNI[dow] + '<b>' + roma(d, { day: 'numeric' }) + '</b>' + MESI[Number(roma(d, { month: 'numeric' })) - 1];
+        b.addEventListener('click', function () { scegliGiorno(k, b); });
+        box.appendChild(b);
+        if (n === 0) scegliGiorno(k, b);
+      });
+    }).catch(function () {
+      document.getElementById('caricamento').textContent = 'Non riesco a leggere gli orari. Ricarica la pagina o scrivimi a ingegneririccardo@gmail.com.';
+    });
+  }
+  function scegliGiorno(k, b) {
+    document.querySelectorAll('#giorni button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    var ore = document.getElementById('ore'); ore.innerHTML = '';
+    perGiorno[k].forEach(function (d) {
+      var l = document.createElement('label'), i = document.createElement('input');
+      i.type = 'radio'; i.name = 'orario'; i.value = d.toISOString();
+      l.appendChild(i); l.appendChild(document.createTextNode(roma(d, { hour: '2-digit', minute: '2-digit' })));
+      ore.appendChild(l);
+    });
+  }
+
+  function segna(campo, dove, messaggio) {
+    campo.removeAttribute('aria-invalid');
+    if (!messaggio) return true;
+    var e = document.createElement('span');
+    e.className = 'errore'; e.id = campo.id + '-errore'; e.textContent = messaggio;
+    dove.parentNode.insertBefore(e, dove.nextSibling);
+    campo.setAttribute('aria-invalid', 'true'); campo.setAttribute('aria-describedby', e.id);
+    return false;
+  }
+  function controlla() {
+    form.querySelectorAll('.errore').forEach(function (e) { e.remove(); });
+    var orario = document.getElementById('f-orario'), nome = document.getElementById('f-nome'), email = document.getElementById('f-email');
+    var gruppo = document.getElementById('f-gruppo'), privacy = document.getElementById('f-privacy');
+    var ok = [
+      segna(orario, document.getElementById('ore'), form.querySelector('input[name=orario]:checked') ? '' : 'Scegli giorno e ora.'),
+      segna(nome, nome, nome.value.trim() ? '' : 'Scrivi il tuo nome.'),
+      segna(email, email, /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim()) ? '' : 'Controlla l\'indirizzo email: sembra incompleto.'),
+      segna(gruppo, gruppo, gruppo.value.trim() ? '' : 'Scrivi il nome dello studio, dell\'azienda o dell\'associazione.'),
+      segna(privacy, privacy.parentNode, privacy.checked ? '' : 'Per prenotare serve questa spunta.')
+    ];
+    var primo = [document.querySelector('#giorni button') || orario, nome, email, gruppo, privacy][ok.indexOf(false)];
+    if (primo) primo.focus();
+    return !primo;
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var pb = document.getElementById('problema'); pb.hidden = true;
+    if (!controlla()) return;
+    var dati = {
+      inizio: form.querySelector('input[name=orario]:checked').value,
+      nome: document.getElementById('f-nome').value.trim(), email: document.getElementById('f-email').value.trim(),
+      telefono: document.getElementById('f-telefono').value.trim(), gruppo: document.getElementById('f-gruppo').value.trim(),
+      persone: document.getElementById('f-persone').value, tema: document.getElementById('f-tema').value.trim(), privacy: true
+    };
+    bottone.disabled = true; bottone.textContent = 'Prenotazione in corso…';
+    fetch(APP + '?tipo=gruppo', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(dati) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (!r.ok) {
+          bottone.disabled = false; bottone.textContent = 'Prenota la consulenza di gruppo';
+          pb.textContent = r.errore === 'occupato' ? 'Quell\'orario è appena stato preso. Scegline un altro, per favore.' : 'Non sono riuscito a prenotare. Controlla i dati e riprova, oppure scrivimi a ingegneririccardo@gmail.com.';
+          pb.hidden = false;
+          if (r.errore === 'occupato') caricaOrari();
+          return;
+        }
+        document.getElementById('g-nome').textContent = dati.nome.split(/\s+/)[0];
+        document.getElementById('g-quando').textContent = r.quando;
+        form.hidden = true;
+        var g = document.getElementById('grazie'); g.hidden = false; g.focus();
+      })
+      .catch(function () {
+        bottone.disabled = false; bottone.textContent = 'Prenota la consulenza di gruppo';
+        pb.textContent = 'Non riesco a contattare il servizio. Controlla la connessione e riprova, oppure scrivimi a ingegneririccardo@gmail.com.';
+        pb.hidden = false;
+      });
+  });
+  caricaOrari();
+})();
+</script>
+<script src="/assets/sito.js?v=20261029"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "07f9f75d46ac4bcd8fdc00e0d40977d0"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

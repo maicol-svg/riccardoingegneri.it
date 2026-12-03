@@ -2,10 +2,8 @@
 # così la vedono giusta anche anteprime dei link e motori di ricerca. Orari in UTC.
 name: Data del webinar
 
+# Spento il 3/12/2026: l'incontro del giovedì non c'è più e webinar/ rimanda a gruppo/.
 on:
-  schedule:
-    - cron: '50 19 * * 4'   # giovedì dopo l'incontro (20:50 d'inverno, 21:50 d'estate)
-    - cron: '10 0 * * *'    # ogni notte, per sicurezza (GitHub può saltare un giro)
   workflow_dispatch:
 
 permissions:
