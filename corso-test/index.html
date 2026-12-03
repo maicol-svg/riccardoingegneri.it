@@ -188,7 +188,7 @@ ul.argomenti{margin:8px 0 0;padding-left:22px}
 
 <script>
 // Indirizzo dell'app web di Google Apps Script (da incollare dopo la pubblicazione: vedi LEGGIMI)
-const SERVIZIO = 'INCOLLA-QUI-URL-APP-WEB';
+const SERVIZIO = 'https://script.google.com/macros/s/AKfycbzw2m-SSNbBRe_deMMCy8r2OECApQBjUyMnPeKSKdr0pUet1XiHz0X33mvoY7mr-bdKVg/exec';
 const PROVA = new URLSearchParams(location.search).get('prova') === '1';
 const $ = (id) => document.getElementById(id);
 let token = null, domande = [], tentativo = 1, tentativiMax = 2, emailPartecipante = '', fine = null, timer = null;
