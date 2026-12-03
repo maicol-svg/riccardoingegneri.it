@@ -63,12 +63,16 @@ ul.argomenti{margin:8px 0 0;padding-left:22px}
 .caselle label{font-weight:400;display:flex;gap:10px;align-items:flex-start}
 .caselle input{margin-top:5px;width:20px;height:20px;flex:none;accent-color:var(--ink)}
 .prova{background:#fff3c4;border:2px dashed #b08900;padding:8px 12px;border-radius:8px;font-size:15px;margin-top:12px}
-#ricevuta{display:none}
+#attestato{background:#fff;border:3px double var(--ink);border-radius:4px;padding:40px 24px;margin-top:16px;text-align:center;font-family:Georgia,serif}
+#attestato .tit{letter-spacing:.2em;text-transform:uppercase;font-size:14px}
+#attestato .chi{font-family:'Instrument Serif',Georgia,serif;font-size:36px;line-height:1.15;margin:10px 0 16px;color:var(--ink)}
+#attestato .piccolo{font-size:12px;color:#5b6678;margin-top:28px}
 @media print{
+  @page{size:A4 landscape;margin:14mm}
   body{background:#fff}
-  body>*:not(#ricevuta){display:none!important}
-  #ricevuta{display:block!important;padding:40px;font-size:15pt}
-  #ricevuta h1{font-size:26pt}
+  body *{visibility:hidden}
+  #attestato,#attestato *{visibility:visible}
+  #attestato{position:absolute;left:0;top:0;width:100%;margin:0;box-shadow:none}
 }
 </style>
 </head>
@@ -99,8 +103,14 @@ ul.argomenti{margin:8px 0 0;padding-left:22px}
         <label for="email">Email</label>
         <input type="email" id="email" autocomplete="email" required>
         <div class="info">
-          <strong>Come usiamo i tuoi dati per il test</strong>
-          Nome, cognome ed email servono solo a svolgere il test e a comunicare l'esito al CESF – Ordine degli Ingegneri della Provincia di Messina, che riconosce i crediti formativi. Titolare del trattamento è l'Ordine degli Ingegneri della Provincia di Messina; Riccardo Ingegneri, docente del corso, tratta questi dati per suo conto. I dati sono registrati su Google (Google LLC, USA, aderente al Data Privacy Framework UE-USA), consegnati all'Ordine al termine del corso e cancellati entro 30 giorni dal caricamento dei crediti. Per i tuoi diritti puoi scrivere all'Ordine (segreteria@ordingme.it) o a ingegneririccardo@gmail.com. <a href="/privacy/">Informativa completa</a>
+          <strong>Come usiamo i tuoi dati</strong>
+          <p><strong>Per il test.</strong> Nome, cognome ed email servono a svolgere il test, a inviarti l'attestato di partecipazione e a comunicare l'esito al CESF – Ordine degli Ingegneri della Provincia di Messina, che riconosce i crediti formativi. Per questo scopo il titolare è l'Ordine degli Ingegneri della Provincia di Messina e Riccardo Ingegneri, docente del corso, tratta i dati per suo conto, per il tempo necessario al riconoscimento dei crediti.</p>
+          <p><strong>Se acconsenti (facoltativo).</strong> Riccardo Ingegneri, come titolare autonomo, conserva nome, cognome, email ed esito del test per analisi interne della sua attività di formazione e ti scrive per proporti corsi di aggiornamento, novità ed eventi. Li conserva finché non revochi il consenso: basta il link in fondo a ogni email o una mail a ingegneririccardo@gmail.com. Non li cede a nessuno.</p>
+          <p>I dati sono registrati su Google (Google LLC, USA, aderente al Data Privacy Framework UE-USA). Hai diritto di accesso, rettifica, cancellazione, opposizione, revoca del consenso e reclamo al Garante privacy: scrivi all'Ordine (segreteria@ordingme.it) o a ingegneririccardo@gmail.com (Riccardo Ingegneri, P.IVA 03837300833, Via Bruca 8, Massa San Giovanni, Messina). <a href="/privacy/">Informativa completa</a></p>
+        </div>
+        <div class="caselle">
+          <label><input type="checkbox" id="c-letto" required> Ho letto come vengono usati i miei dati.</label>
+          <label style="margin-top:10px"><input type="checkbox" id="c-consenso"> <span><strong>Facoltativo:</strong> acconsento che Riccardo Ingegneri conservi nome, cognome, email ed esito del test per analisi interne della sua attività di formazione e mi contatti via email per propormi corsi di aggiornamento, novità ed eventi. Il test e i crediti non dipendono da questa scelta.</span></label>
         </div>
         <button type="submit" id="b-inizia">Inizia il test</button>
         <p class="nota">20 domande, una sola risposta esatta per ciascuna. Tempo indicativo: 15 minuti. Il test si supera con almeno 12 risposte esatte su 20.</p>
@@ -146,23 +156,37 @@ ul.argomenti{margin:8px 0 0;padding-left:22px}
     <div class="scheda">
       <p class="esito-num" id="fi-num"></p>
       <p id="fi-frase" style="margin-top:8px"></p>
-      <button type="button" id="b-ricevuta" hidden>Scarica la ricevuta dell'esito (PDF)</button>
-      <p class="nota" id="n-ricevuta" hidden>Nella finestra di stampa scegli «Salva come PDF». La ricevuta non è l'attestato: i crediti li riconosce l'Ordine.</p>
+      <button type="button" id="b-attestato" hidden>Ricevi l'attestato di partecipazione</button>
+      <p class="nota" id="n-attestato" role="status"></p>
+    </div>
+    <div id="box-attestato" hidden>
+      <div id="attestato">
+        <p class="tit">Attestato di partecipazione</p>
+        <p style="margin-top:22px">Si attesta che</p>
+        <p class="chi" id="at-nome"></p>
+        <p id="at-testo" style="line-height:1.6"></p>
+        <p id="at-data" style="margin-top:28px"></p>
+        <p id="at-docente" style="margin-top:6px"></p>
+        <p class="piccolo">Attestato rilasciato dal docente. Non sostituisce l'attestazione dei crediti formativi professionali, che sono riconosciuti esclusivamente dall'Ordine e compaiono sulla piattaforma formazionecni.it.</p>
+      </div>
+      <button type="button" id="b-stampa" class="secondario">Salva l'attestato in PDF</button>
+      <p class="nota">Nella finestra di stampa scegli «Salva come PDF».</p>
     </div>
 
     <h2>La correzione</h2>
     <div id="correzione"></div>
 
+    <div id="sez-contatti">
     <h2>Vuoi restare in contatto?</h2>
     <div class="scheda">
-      <p><strong>Facoltativo:</strong> il test e i crediti non dipendono da questa scelta.</p>
+      <p id="p-contatti-gia" hidden>Hai scelto di restare in contatto: riceverai proposte di corsi di aggiornamento, novità ed eventi. Puoi revocare il consenso in ogni momento. Grazie!</p>
       <form id="f-contatti" class="caselle">
-        <label><input type="checkbox" id="c-news"> Voglio ricevere la newsletter di Riccardo Ingegneri sull'intelligenza artificiale nella professione (circa una al mese).</label>
-        <label style="margin-top:10px"><input type="checkbox" id="c-coll"> Accetto di essere contattato da Riccardo Ingegneri via email per proposte di collaborazione professionale.</label>
-        <button type="submit">Conferma la scelta</button>
+        <label><input type="checkbox" id="c-consenso2"> <span><strong>Facoltativo:</strong> acconsento che Riccardo Ingegneri conservi nome, cognome, email ed esito del test per analisi interne della sua attività di formazione e mi contatti via email per propormi corsi di aggiornamento, novità ed eventi.</span></label>
+        <button type="submit">Conferma</button>
         <p class="nota" id="n-contatti"></p>
       </form>
-      <p class="nota">Titolare per questi contatti è Riccardo Ingegneri (P.IVA 03837300833, Via Bruca 8, Massa San Giovanni, Messina; ingegneririccardo@gmail.com). Usa la tua email solo per ciò che hai scelto e non la cede a nessuno. Puoi disiscriverti in ogni momento con il link in fondo a ogni email o scrivendogli. Hai diritto di accesso, rettifica, cancellazione, opposizione e di reclamo al Garante privacy. <a href="/privacy/">Informativa completa</a></p>
+      <p class="nota">Titolare per questi dati è Riccardo Ingegneri (P.IVA 03837300833, Via Bruca 8, Massa San Giovanni, Messina; ingegneririccardo@gmail.com). Non li cede a nessuno. Puoi revocare il consenso con il link in fondo a ogni email o scrivendogli; hai diritto di accesso, rettifica, cancellazione, opposizione e di reclamo al Garante privacy. <a href="/privacy/">Informativa completa</a></p>
+    </div>
     </div>
 
     <h2>Com'è andato il corso?</h2>
@@ -179,12 +203,6 @@ ul.argomenti{margin:8px 0 0;padding-left:22px}
   </section>
 </main>
 
-<div id="ricevuta">
-  <h1>Esito della verifica di apprendimento</h1>
-  <p id="r-testo" style="margin-top:24px"></p>
-  <p style="margin-top:18px">L'esito è stato comunicato all'Ordine. Questo documento non è l'attestato di partecipazione e non attribuisce crediti formativi: i CFP sono riconosciuti esclusivamente dall'Ordine, se ricorrono tutti i requisiti, e compaiono sulla piattaforma formazionecni.it.</p>
-  <p style="margin-top:40px">Riccardo Ingegneri, docente del corso</p>
-</div>
 
 <script>
 // Indirizzo dell'app web di Google Apps Script (da incollare dopo la pubblicazione: vedi LEGGIMI)
@@ -203,14 +221,15 @@ const Finto = (() => {
   let mappe = {}, ultime = {}, punteggi = [], t = 1, chiuso = false;
   const mescola = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
   const prepara = () => { mappe = {}; return mescola(banca).map((d) => { mappe[d.id] = {}; const o = mescola(d.o.map((testo, i) => ({ i, testo }))); return { id: d.id, testo: d.t, opzioni: o.map((x, k) => { const id = d.id + 'o' + k; mappe[d.id][id] = x.i; return { id, testo: x.testo }; }) }; }); };
-  const finale = () => { const m = Math.max(...punteggi); return { migliore: m, superatoFinale: m >= 2, correzione: banca.map((d) => ({ arg: 'Esempio', testo: d.t, giusta: d.o[0], tua: ultime[d.id] == null ? null : d.o[ultime[d.id]], esatta: ultime[d.id] === 0, spiegazione: 'Spiegazione di esempio.', riferimento: 'Riferimento di esempio' })), ricevuta: { nome: 'Nome di prova', esatte: m, totale: 3, corso: 'corso di prova', ente: 'ente di prova', date: '—', data: 'oggi' } }; };
+  const finale = () => { const m = Math.max(...punteggi); return { migliore: m, superatoFinale: m >= 2, correzione: banca.map((d) => ({ arg: 'Esempio', testo: d.t, giusta: d.o[0], tua: ultime[d.id] == null ? null : d.o[ultime[d.id]], esatta: ultime[d.id] === 0, spiegazione: 'Spiegazione di esempio.', riferimento: 'Riferimento di esempio' })), attestatoDisponibile: m >= 2, consenso: false }; };
   return async (d) => {
     await new Promise((r) => setTimeout(r, 250));
     if (d.azione === 'inizia') { if (d.codice.toUpperCase() !== 'PROVA') return { ok: false, errore: 'codice' }; t = 1; punteggi = []; chiuso = false; return { ok: true, token: 'prova', tentativo: 1, tentativiMax: 2, soglia: 2, totale: 3, domande: prepara() }; }
     if (d.azione === 'consegna') { let e = 0; const sb = []; banca.forEach((q) => { const i = d.risposte[q.id] != null ? mappe[q.id][d.risposte[q.id]] : undefined; ultime[q.id] = i === undefined ? null : i; if (i === 0) e++; else sb.push('Esempio ' + q.id); }); punteggi.push(e); const ultimo = t >= 2; if (ultimo) chiuso = true; const o = { ok: true, esatte: e, totale: 3, soglia: 2, superato: e >= 2, tentativo: t, ultimo }; return ultimo ? Object.assign(o, finale()) : Object.assign(o, { sbagliate: sb }); }
     if (d.azione === 'secondo') { if (d.codice.toUpperCase() !== 'RIPASSO') return { ok: false, errore: 'codice' }; t = 2; return { ok: true, tentativo: 2, domande: prepara() }; }
     if (d.azione === 'concludi') { chiuso = true; return Object.assign({ ok: true }, finale()); }
-    return { ok: true, salvato: d.azione === 'contatti' ? (d.newsletter || d.collaborazioni) : true };
+    if (d.azione === 'attestato') return { ok: true, inviato: false, email: '—', attestato: { nome: 'Nome', cognome: 'di prova', corso: 'Corso di prova', ente: 'Ente di prova', date: '—', ore: 8, modalita: 'formazione a distanza sincrona', docente: 'Riccardo Ingegneri', data: 'oggi' } };
+    return { ok: true, salvato: true };
   };
 })();
 
@@ -229,9 +248,10 @@ if (PROVA) $('avviso-prova').hidden = false;
 // ---------- accesso ----------
 $('f-accesso').addEventListener('submit', async (ev) => {
   ev.preventDefault();
-  const dati = { azione: 'inizia', codice: $('codice').value.trim(), nome: $('nome').value.trim(), cognome: $('cognome').value.trim(), email: $('email').value.trim() };
+  const dati = { azione: 'inizia', codice: $('codice').value.trim(), nome: $('nome').value.trim(), cognome: $('cognome').value.trim(), email: $('email').value.trim(), consenso: $('c-consenso').checked };
   const err = $('e-accesso');
   if (!dati.codice || !dati.nome || !dati.cognome || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(dati.email)) { testo(err, 'Compila codice, nome, cognome e un indirizzo email valido.'); return; }
+  if (!$('c-letto').checked) { testo(err, 'Spunta la casella «Ho letto come vengono usati i miei dati» per iniziare.'); return; }
   $('b-inizia').disabled = true; testo(err, '');
   try {
     const r = await chiama(dati);
@@ -335,22 +355,35 @@ function mostraFinale(r) {
     d.appendChild(crea('p', { class: 'nota', text: 'Riferimento: ' + c.riferimento }));
     box.appendChild(d);
   });
-  if (r.ricevuta) {
-    $('b-ricevuta').hidden = false; $('n-ricevuta').hidden = false;
-    testo($('r-testo'), `${r.ricevuta.nome} ha superato il test finale del corso «${r.ricevuta.corso}» (${r.ricevuta.ente}, ${r.ricevuta.date}) con ${r.ricevuta.esatte}/${r.ricevuta.totale} risposte esatte, il ${r.ricevuta.data}.`);
-  }
+  $('b-attestato').hidden = !r.attestatoDisponibile;
+  if (r.consenso) { $('p-contatti-gia').hidden = false; $('f-contatti').hidden = true; }
   costruisciScale();
   mostra('v-finale');
 }
-$('b-ricevuta').addEventListener('click', () => window.print());
+$('b-attestato').addEventListener('click', async () => {
+  const b = $('b-attestato'), n = $('n-attestato');
+  b.disabled = true; testo(n, 'Preparo l\'attestato e lo invio alla tua email…');
+  try {
+    const r = await chiama({ azione: 'attestato', token });
+    if (!r.ok) { testo(n, 'Non riesco a preparare l\'attestato, riprova tra un momento.'); b.disabled = false; return; }
+    const a = r.attestato;
+    testo($('at-nome'), `${a.nome} ${a.cognome}`);
+    const t = $('at-testo'); t.innerHTML = '';
+    t.append('ha partecipato al corso', crea('br'), crea('strong', { text: `«${a.corso}»` }), crea('br'), `organizzato dal ${a.ente},`, crea('br'), `svolto in ${a.modalita} il ${a.date} (${a.ore} ore),`, crea('br'), 'e ha superato la verifica finale di apprendimento.');
+    testo($('at-data'), a.data); testo($('at-docente'), `${a.docente}, docente del corso`);
+    $('box-attestato').hidden = false; b.hidden = true;
+    testo(n, r.inviato ? `Grazie per la partecipazione! L'attestato è qui sotto ed è stato inviato anche a ${r.email}.` : 'Grazie per la partecipazione! L\'attestato è qui sotto; l\'invio per email non è riuscito: salvalo in PDF.');
+    $('box-attestato').scrollIntoView({ behavior: 'smooth' });
+  } catch (e) { testo(n, 'Non riesco a contattare il servizio, riprova tra un momento.'); b.disabled = false; }
+});
+$('b-stampa').addEventListener('click', () => window.print());
 
 // ---------- contatti facoltativi ----------
 $('f-contatti').addEventListener('submit', async (ev) => {
   ev.preventDefault();
   const n = $('n-contatti');
-  const nl = $('c-news').checked, co = $('c-coll').checked;
-  if (!nl && !co) { testo(n, 'Nessuna casella scelta: non salviamo nulla.'); return; }
-  try { const r = await chiama({ azione: 'contatti', email: emailPartecipante, newsletter: nl, collaborazioni: co }); testo(n, r.ok ? 'Scelta registrata. Grazie!' : 'Non riuscito, riprova.'); }
+  if (!$('c-consenso2').checked) { testo(n, 'Casella non spuntata: non salviamo nulla.'); return; }
+  try { const r = await chiama({ azione: 'contatti', token, consenso: true }); testo(n, r.ok ? 'Scelta registrata. Grazie!' : 'Non riuscito, riprova.'); }
   catch (e) { testo(n, 'Non riesco a contattare il servizio. Riprova.'); }
 });
 
